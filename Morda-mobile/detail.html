@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ mobile.name }} — Подробный обзор</title>
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+            line-height: 1.6;
+            color: #333;
+        }
+        .back-link { display: inline-block; margin-bottom: 25px; color: #0066cc; text-decoration: none; font-weight: bold; }
+        .back-link:hover { text-decoration: underline; }
+
+        .large-image {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto 25px auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        .title { font-size: 32px; font-weight: bold; margin-top: 0; margin-bottom: 5px; color: #212529; }
+        .class-text { font-size: 15px; color: #6c757d; text-transform: uppercase; font-weight: bold; margin-bottom: 25px; display: block; }
+
+        .specs-container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            border: 1px solid #eef0f2;
+        }
+        .spec-item { margin-bottom: 15px; font-size: 16px; }
+        .price-section { margin-top: 25px; padding-top: 20px; border-top: 2px solid #f1f3f5; }
+        .old-price { text-decoration: line-through; color: #dc3545; font-size: 18px; margin-right: 12px; }
+        .current-price { color: #198754; font-size: 26px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <a href="/" class="back-link">← Назад в каталог автосалона</a>
+
+    <!-- 1. Картинка в оригинальном формате, просто большая, без обрезаний -->
+    <img src="{{ mobile.image }}" alt="{{ mobile.name }}" class="large-image">
+
+    <!-- 2. Текст с названием прямо под самой картинкой -->
+    <h1 class="title">{{ mobile.name }}</h1>
+    <span class="class-text">{{ mobile.class }}</span>
+
+    <!-- 3. Ниже характеристики и описание -->
+    <div class="specs-container">
+        <div class="spec-item">🧬 <strong>Мотор:</strong> {{ mobile.engine }}</div>
+        <div class="spec-item">💪 <strong>Тяга:</strong> {{ mobile.capacity }}</div>
+        <div class="spec-item">📦 <strong>Кузов:</strong> {{ mobile.transport }}</div>
+        <div class="spec-item">🛠️ <strong>Опции:</strong> {{ mobile.features }}</div>
+
+        <!-- 4. Так же, в характеристиках цена -->
+        <div class="price-section">
+            <p style="margin: 0 0 5px 0; color: #6c757d;"><strong>💰 Стоимость комплектации:</strong></p>
+            <span class="old-price">{{ mobile.old_price }} ₽</span>
+            <span class="current-price">{{ mobile.price }} ₽</span>
+        </div>
+
+        <div style="margin-top: 20px; font-size: 14px; color: #6c757d;">
+            ⏳ <strong>Осталось экземпляров:</strong> {{ mobile.stock }}
+        </div>
+    </div>
+
+</body>
+</html>

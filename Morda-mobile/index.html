@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Официальный автосалон «Морда-мобиль»</title>
+    <style>
+        /* Полная копия дизайна со скриншота */
+        body { 
+            background-color: #f8f9fa; 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
+            margin: 0; 
+            padding: 0; 
+        }
+        
+        /* Черный блок сверху */
+        .black-header {
+            background-color: #1a1a1a;
+            color: #ffffff;
+            padding: 55px 20px;
+            text-align: center;
+        }
+        .black-header h1 { font-size: 34px; font-weight: 700; margin: 0 0 12px 0; letter-spacing: -0.5px; }
+        .black-header p { font-size: 16px; margin: 0 0 12px 0; color: #cccccc; }
+        .sale-text { color: #ffc107; font-weight: 500; font-size: 15px; }
+
+        /* Белая плашка с круглыми углами под черным фоном */
+        .white-container {
+            background-color: #ffffff;
+            border-top-left-radius: 24px;
+            border-top-right-radius: 24px;
+            margin-top: -24px;
+            padding: 45px 30px;
+            max-width: 1100px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.03);
+        }
+
+        /* Стильная овальная поисковая строка */
+        .search-wrapper { max-width: 550px; margin-bottom: 45px; }
+        .search-title { font-size: 18px; font-weight: 600; color: #2D3748; margin-bottom: 12px; }
+        
+        .search-input-field {
+            border-radius: 24px;
+            border: 1px solid #e2e8f0;
+            padding: 10px 20px;
+            width: 70%;
+            font-size: 15px;
+            outline: none;
+            color: #4a5568;
+            background-color: #ffffff;
+        }
+        .search-submit-btn {
+            border-radius: 24px;
+            border: none;
+            background-color: #3182ce;
+            color: white;
+            padding: 10px 24px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-left: 8px;
+            transition: background-color 0.15s;
+        }
+        .search-submit-btn:hover { background-color: #2b6cb0; }
+        
+        .hint-text-box { margin-top: 12px; font-size: 14px; color: #718096; }
+        .hint-click { display: inline-block; background-color: #edf2f7; color: #4a5568; padding: 3px 12px; border-radius: 12px; text-decoration: none; margin-left: 4px; }
+        .hint-click:hover { background-color: #e2e8f0; }
+
+        /* Сетка для отображения карточек */
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        .item-card {
+            background-color: #ffffff;
+            border: 1px solid #edf2f7;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        /* Анимация при наведении мышки */
+        .item-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.08);
+        }
+
+        /* Ограничиваем картинки, чтобы они были небольшими как раньше */
+        .image-box-link {
+            height: 200px;
+            background-color: #f7fafc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            text-decoration: none;
+        }
+        .image-box-link img {
+            max-height: 85%;
+            max-width: 85%;
+            object-fit: contain;
+        }
+
+        .card-inner-padding { padding: 22px; display: flex; flex-direction: column; flex-grow: 1; }
+        .item-title-text { font-size: 19px; font-weight: 700; margin: 0 0 6px 0; color: #1a202c; }
+        .item-class-badge { display: inline-block; background-color: #edf2f7; color: #4a5568; padding: 4px 10px; border-radius: 6px; font-size: 13px; margin-bottom: 16px; font-weight: 600; }
+        .item-specs-list { font-size: 14px; color: #4a5568; margin-bottom: 20px; }
+        .item-specs-list p { margin: 0 0 6px 0; }
+        
+        .footer-action-row { margin-top: auto; padding-top: 14px; border-top: 1px solid #edf2f7; display: flex; justify-content: space-between; align-items: center; }
+        .price-discount { text-decoration: line-through; color: #e53e3e; font-size: 13px; display: block; margin-bottom: 2px; }
+        .price-main { font-size: 19px; font-weight: 700; color: #38a169; }
+        .stock-indicator { font-size: 13px; color: #718096; margin-bottom: 4px; }
+        .submit-order-button { background-color: #38a169; color: white; border: none; padding: 8px 16px; border-radius: 6px; font-weight: 600; font-size: 14px; cursor: pointer; }
+        .submit-order-button:hover { background-color: #2f855a; }
+        
+        .top-left-badge { position: absolute; top: 14px; left: 14px; z-index: 10; background-color: #e53e3e; color: white; padding: 4px 12px; border-radius: 12px; font-weight: 700; font-size: 13px; }
+    </style>
+</head>
+<body>
+
+<!-- 1. Черная шапка из скриншота -->
+<div class="black-header">
+    <h1>🛞 Автоконцерн МОРДА-МОБИЛЬ</h1>
+    <p>Премиальный транспорт на надежной собачьей тяге. С документами РКФ и чипом!</p>
+    <div class="sale-text">⚡ Летняя распродажа: Скидки до 20% только на этой неделе!</div>
+</div>
+
+<!-- 2. Белая плашка -->
+<div class="white-container">
+    
+    <!-- 3. Большое круглое окно поиска -->
+    <div class="search-wrapper">
+        <div class="search-title">🔍 Поищите то, что Вам нужно:</div>
+        <form method="GET" action="/">
+            <input type="text" name="search" class="search-input-field" placeholder="Введите породу, силу, опцию или вес..." value="{{ request.args.get('search', '') }}">
+            <button type="submit" class="search-submit-btn">Найти</button>
+        </form>
+        <div class="hint-text-box">
+            Например: 
+            <a href="/?search=йорк" class="hint-click">йорк</a>
+            <a href="/?search=корги" class="hint-click">корги</a>
+            <a href="/?search=лабрадор" class="hint-click">лабрадор</a>
+            <a href="/?search=хаски" class="hint-click">хаски</a>
+            <a href="/?search=комфорт" class="hint-click">комфорт</a>
+        </div>
+    </div>
+
+    <!-- Сетка карточек -->
+    <div class="items-grid">
+        {% for mobile in mobiles %}
+        <div class="item-card">
+            <span class="top-left-badge">{{ mobile.badge }}</span>
+            
+            <!-- Картинка стала кликабельной и ведет на страницу машины -->
+            <a href="/mobile/{{ mobile.id }}" class="image-box-link">
+                <img src="{{ mobile.image }}" alt="{{ mobile.name }}">
+            </a>
+            
+            <div class="card-inner-padding">
+                <h5 class="item-title-text">{{ mobile.name }}</h5>
+                <div><span class="item-class-badge">{{ mobile.class }}</span></div>
+                
+                <div class="item-specs-list">
+                    <p>🧬 <strong>Мотор:</strong> {{ mobile.engine }}</p>
+                    <p>💪 <strong>Тяга:</strong> {{ mobile.capacity }}</p>
+                    <p>📦 <strong>Кузов:</strong> {{ mobile.transport }}</p>
+                    <p>🛠️ <strong>Опции:</strong> {{ mobile.features }}</p>
+                </div>
+                
+                <div class="footer-action-row">
+                    <div>
+                        <span class="price-discount">{{ mobile.old_price }} ₽</span>
+                        <span class="price-main">{{ mobile.price }} ₽</span>
+                    </div>
+                    <div style="text-align: right;">
+                        <div class="stock-indicator">⏳ Осталось: {{ mobile.stock }}</div>
+                        <button class="submit-order-button">Оформить заказ со скидкой</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+<p style="text-align: center; color: #a0aec0; font-size: 14px; margin-top: 50px; margin-bottom: 30px;">© 2026 Морда-Мобиль Индастриз. Количество автомобилей ограничено.</p>
+
+</body>
+</html>
